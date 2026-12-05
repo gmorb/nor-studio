@@ -36,6 +36,9 @@ figure{margin:12px 0 16px; break-inside:avoid}
 figure img{width:100%; display:block; border-radius:8px; border:1px solid #1d2a44; box-shadow:0 1px 0 rgba(0,0,0,.04)}
 figure.half img{width:62%} figure.mid img{width:78%}
 figcaption{font-size:8.6pt; color:var(--soft); margin-top:6px}
+/* sections 12 and 13 are the fullest pages: keep each on its own two pages */
+#s12 p, #s12 li{font-size:9.3pt; line-height:1.44} #s12 .note{padding:7px 12px; margin:8px 0; font-size:9.1pt} #s12 ol li, #s12 ul li{margin-bottom:3px}
+#s13 table{font-size:8.7pt} #s13 td, #s13 th{padding-top:3px; padding-bottom:3px} #s13 p{font-size:9.1pt}
 .note{border-left:3px solid var(--blue); background:#f2f7ff; padding:10px 14px; border-radius:0 8px 8px 0; margin:12px 0; break-inside:avoid}
 .note.warn{border-color:var(--warn); background:#fff6ec}
 .note.bad{border-color:var(--bad); background:#fff1f3}
@@ -384,7 +387,7 @@ td.m{font-family:var(--mono); font-size:8.8pt; font-weight:500}
   <p class="lede">The southbridge checks the NOR before anything else powers up. If it doesn't like what it finds, it beeps three times and stops.</p>
   <h3>Work through these in order</h3>
   <ol class="steps">
-    <li><b>Connect UART and plug in.</b> If the banner appears, the southbridge is running and reading the NOR, so the NOR's contents are the problem. No banner at all points to a missing or dead NOR, or the southbridge.</li>
+    <li><b>Connect UART and plug in.</b> If the banner appears, the southbridge is running and reading the NOR, so the NOR's contents are the problem. No banner at all points to a missing, dead or corrupted NOR, no 3.3 V at the NOR, or the southbridge.</li>
     <li><b>Read the codes, then clear the log.</b> Unplug for 10 seconds and plug back in without pressing power. A full log can cause the beeps on its own.</li>
     <li><b>Written a donor dump? Those codes aren't yours.</b> They came with the dump. They're tagged "In loaded dump" when the same dump is open in the NOR Editor.</li>
     <li><b>Check the dump in the NOR Editor.</b> If the identity block checksum fails, the console beeps 3 times. A single corrupted byte gets a one-click fix.</li>
@@ -393,6 +396,7 @@ td.m{font-family:var(--mono); font-size:8.8pt; font-weight:500}
     <li><b>Beeps only when you press power?</b> That's a different fault. Check the power/eject button board's flex cable first.</li>
   </ol>
   <div class="note"><b>A real case: EDM-041 Slim</b>After a dead NOR, both the console's own backup and a rebuilt donor beeped. The donor unmodified booted, so the board was fine. The backup had <code>00</code> at 0x1C4000 instead of <code>30</code>, which broke the identity checksum. Donor + own identity + <code>30</code> booted on the console's own serial and MACs.</div>
+  <div class="note"><b>Another real case: EDM-032, no beeps and no UART</b>Fuse F7003 was open, so the NOR had no 3.3 V and its data got corrupted. Even with a new fuse the console stayed completely silent until the NOR was rebuilt and written back. A corrupted NOR doesn't always beep: on a dead console, check 3.3 V at NOR pin 8 first.</div>
 
   <h3>Finding and vetting a donor dump</h3>
   <p>NOR Studio doesn't host dumps: each one contains Sony's firmware and another console's serial, MACs and keys. Repair forums share them in their firmware threads, for example BadCaps and TronicsFix. Before using one:</p>
@@ -420,6 +424,7 @@ td.m{font-family:var(--mono); font-size:8.8pt; font-weight:500}
     <tr><td>UART: "port is busy"</td><td>Close other serial apps (PS5 NOR Modifier, PuTTY, Arduino IDE). NOR Studio releases the port properly when the connection drops.</td></tr>
     <tr><td>"Database download error" in the old app</td><td>Use NOR Studio's database (section 9).</td></tr>
     <tr><td>3 beeps on plug-in</td><td>Section 12.</td></tr>
+    <tr><td>Completely dead: no beep, no UART</td><td>Measure 3.3 V at NOR pin 8 and check fuse F7003. Once the supply is back, read the NOR and check it (section 12).</td></tr>
     <tr><td>Console boots but shows another serial</td><td>A donor dump was written as-is. Restore your own identity (section 12).</td></tr>
   </table>
 

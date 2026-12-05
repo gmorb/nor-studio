@@ -17,6 +17,14 @@
   documented in **ps5-hdmi-tool** by MeoWDev-MOD (https://github.com/MeoWDev-MOD/ps5-hdmi-tool). That project
   lists no license, so no code was copied: NOR Studio implements the documented facts independently and verified
   them against real dumps.
+- The identity block's second page (0x1C4200–0x1C49BF, checksum word at 0x1C49BE, sums to zero) is documented in
+  **PS5-HDMI-Converter** by Felipe Calmon, InfinityGames (https://github.com/InfinityGamesBetim/PS5-HDMI-Converter),
+  building on HDMI offset research by TXD Games and Thiago Max. That project is "all rights reserved", so no code
+  or files were copied: NOR Studio checks the documented fact independently and verified it against real dumps.
+- The HDMI chip swap guide follows the method of **BGA Tech** (https://github.com/BgaTech-Brazil/Realtek-Panasonic)
+  for its Realtek → Panasonic converter board, as shown in their video walkthrough. Their base files are not included.
+- The CH341A USB command set used by the Programmer tab follows the documentation in the **flashrom** project's
+  CH341A driver (https://www.flashrom.org, GPL-2.0). It was implemented independently.
 - Hardware guide facts for EDM‑010/020 were taken from Sony board service manuals. No images
   or pages from those manuals are included in this repository.
 

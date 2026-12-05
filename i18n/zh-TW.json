@@ -470,7 +470,6 @@
  "Edition, serial and SKU live in the NVS area (0x1C4000–0x1D0000). NOR Studio only patches inside that area, shows every byte it will change, and never touches your original file. Serial, motherboard serial, WiFi and LAN MAC are paired with the console's hardware — keep the matching set together.": "版本、序列號和 SKU 位於 NVS 區域（0x1C4000–0x1D0000）。NOR Studio 只在該區域內修改，顯示每一個將要改動的位元組，並且從不改動原檔案。序列號、主機板序列號、WiFi MAC 和 LAN MAC 與主機硬體繫結——請成套保留。",
  "Shortcuts": "快捷鍵",
  "Credits & disclaimer": "致謝與免責宣告",
- "NOR offsets cross-checked against ps5-wee-tools by andy-man (GPL-3.0). Default error code source, error-log field meanings, OS flag layout and UART reference photos: Console Service Tool by amoamare. Identity block checksum and HDMI chip selector offsets: documented in ps5-hdmi-tool by MeoWDev-MOD. Hardware guide details for EDM-010/020 come from Sony's board service manuals.": "NOR 偏移已與 andy-man 的 ps5-wee-tools（GPL-3.0）核對。預設錯誤代碼來源、錯誤記錄欄位含義、系統標誌佈局和 UART 參考照片：amoamare 的 Console Service Tool。身份區塊檢查碼與 HDMI 晶片選擇偏移：見 MeoWDev-MOD 的 ps5-hdmi-tool。EDM-010/020 的硬體細節來自索尼的主機板維修手冊。",
  "This software is provided as-is, without warranty of any kind. Modifying or flashing a NOR can permanently damage a console. You use it at your own risk. Unofficial tool, not affiliated with or endorsed by Sony Interactive Entertainment. PlayStation and PS5 are trademarks of Sony Interactive Entertainment.": "本軟體按“原樣”提供，不附帶任何形式的保證。修改或燒錄 NOR 可能永久損壞主機，風險自負。本工具為非官方工具，與 Sony Interactive Entertainment 無關，也未獲其認可。PlayStation 和 PS5 是 Sony Interactive Entertainment 的商標。",
  "Database updated": "資料庫已更新",
  "Code": "代碼",
@@ -519,7 +518,6 @@
  "Identity block checksum is wrong (0x1C4000–0x1C41FF)": "身份區塊檢查碼錯誤（0x1C4000–0x1C41FF）",
  "Recalculate checksum": "重新計算檢查碼",
  "Recalculate the identity checksum?": "重新計算身份檢查碼？",
- "This makes the checksum match the data in 0x1C4000–0x1C41FF, so the console accepts the block. It does not repair corrupted data: if the block was damaged, the console will accept the damaged values. Only do this if you know the data is right, for example after editing it yourself. Otherwise restore the identity from a good backup.": "這會讓檢查碼與 0x1C4000–0x1C41FF 中的資料匹配，使主機接受該區塊。它不會修復損壞的資料：如果區塊已損壞，主機會接受損壞的值。只有在確認資料正確時才這樣做，例如你自己修改過之後。否則請從良好的備份恢復身份。",
  "Recalculate": "重新計算",
  "Checksum will be recalculated": "將重新計算檢查碼",
  "Serial": "序列號",
@@ -625,5 +623,11 @@
  "Codes": "代碼",
  "Guide": "指南",
  "Shortcut: {k}": "快速鍵：{k}",
- "Flash": "燒錄"
+ "Flash": "燒錄",
+ "Second identity page checksum is correct": "第二身份頁檢查碼正確",
+ "Second identity page checksum is wrong (0x1C4200–0x1C49BF)": "第二身份頁檢查碼錯誤（0x1C4200–0x1C49BF）",
+ "The words from 0x1C4200 to 0x1C49BF should also add up to 0000; they add up to {s}. The console checks this page too, so a NOR like this can give 3 beeps. Either data in it is corrupted, so restore it from a good backup, or it was edited without updating the checksum at 0x1C49BE.": "0x1C4200 到 0x1C49BF 的字之和也必須為 0000，實際為 {s}。主機也會檢查這一頁，所以這樣的 NOR 可能會響三聲。要麼其中的資料已損壞，請從完好的備份還原；要麼它被編輯過但沒有更新 0x1C49BE 處的檢查碼。",
+ "Second page checksum recalculated (0x1C49BE = {v})": "第二頁檢查碼已重新計算（0x1C49BE = {v}）",
+ "This makes the checksums match the data in 0x1C4000–0x1C41FF and 0x1C4200–0x1C49BF, so the console accepts the block. It does not repair corrupted data: if the block was damaged, the console will accept the damaged values. Only do this if you know the data is right, for example after editing it yourself. Otherwise restore the identity from a good backup.": "這會讓檢查碼與 0x1C4000–0x1C41FF + 0x1C4200–0x1C49BF 中的資料匹配，使主機接受該區塊。它不會修復損壞的資料：如果區塊已損壞，主機會接受損壞的值。只有在確認資料正確時才這樣做，例如你自己修改過之後。否則請從良好的備份恢復身份。",
+ "NOR offsets cross-checked against ps5-wee-tools by andy-man (GPL-3.0). Default error code source, error-log field meanings, OS flag layout and UART reference photos: Console Service Tool by amoamare. Identity block checksum and HDMI chip selector offsets: documented in ps5-hdmi-tool by MeoWDev-MOD. Second identity page checksum: documented in PS5-HDMI-Converter by Felipe Calmon (InfinityGames), building on HDMI offset research by TXD Games and Thiago Max. HDMI chip swap method: BGA Tech. CH341A USB command set: as documented by the flashrom project. Hardware guide details for EDM-010/020 come from Sony's board service manuals.": "NOR 偏移已與 andy-man 的 ps5-wee-tools（GPL-3.0）核對。預設錯誤代碼來源、錯誤記錄欄位含義、系統標誌佈局和 UART 參考照片：amoamare 的 Console Service Tool。身份區塊檢查碼與 HDMI 晶片選擇偏移：見 MeoWDev-MOD 的 ps5-hdmi-tool。EDM-010/020 的硬體細節來自索尼的主機板維修手冊。 第二身份頁檢查碼：記錄於 Felipe Calmon（InfinityGames）的 PS5-HDMI-Converter，基於 TXD Games 和 Thiago Max 的 HDMI 偏移研究。HDMI 晶片更換方法：BGA Tech。CH341A USB 命令：參照 flashrom 專案的文件。"
 }

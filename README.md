@@ -136,6 +136,10 @@ Translations are in [`i18n/`](i18n): one JSON file per language, mapping each En
 - NOR layout cross‑checked against [ps5‑wee‑tools](https://github.com/andy-man/ps5-wee-tools) by andy‑man.
 - [Console Service Tool](https://github.com/amoamare/Console-Service-Tool) by amoamare: the error code data (loaded at runtime), the documented error‑log field meanings, OS flag layout and UART reference photos, which are linked rather than copied.
 - [ps5-hdmi-tool](https://github.com/MeoWDev-MOD/ps5-hdmi-tool) by MeoWDev-MOD: documented the identity block checksum and the HDMI chip selector, which NOR Studio implements independently.
+- [PS5-HDMI-Converter](https://github.com/InfinityGamesBetim/PS5-HDMI-Converter) by Felipe Calmon (InfinityGames), building on HDMI offset research by TXD Games and Thiago Max: documented the identity block's second page and its checksum at 0x1C49BE, which NOR Studio checks independently.
+- [BGA Tech](https://github.com/BgaTech-Brazil/Realtek-Panasonic): the Realtek → Panasonic HDMI converter board and the base-file method the HDMI chip swap guide follows.
+- [flashrom](https://www.flashrom.org): its CH341A driver documents the USB command set the Programmer tab uses (implemented independently).
+- IBM Plex Mono by IBM, under the SIL Open Font License.
 
 ## ☕ Support the project
 
